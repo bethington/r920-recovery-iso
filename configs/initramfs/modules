@@ -1,0 +1,13 @@
+usbcore
+xhci-hcd
+xhci-pci
+ehci-hcd
+ehci-pci
+uhci-hcd
+ohci-hcd
+ohci-pci
+usbhid
+hid
+hid-generic
+evdev
+megaraid_sas

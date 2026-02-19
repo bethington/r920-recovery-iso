@@ -1,0 +1,21 @@
+#!/bin/bash
+echo '=== PERC H730P RAID Status ==='
+if command -v perccli64 &>/dev/null; then
+    perccli64 /c0 show
+    echo '--- Virtual Disks ---'
+    perccli64 /c0/vall show
+    echo '--- Physical Disks ---'
+    perccli64 /c0/eall/sall show
+else
+    echo 'WARNING: perccli64 not installed.'
+    echo 'Falling back to generic tools...'
+    echo ''
+    echo '--- Storage Controllers ---'
+    lspci | grep -i 'raid\|storage\|scsi\|megaraid'
+    echo ''
+    echo '--- Block Devices ---'
+    lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL
+    echo ''
+    echo '--- SCSI Devices ---'
+    lsscsi 2>/dev/null || echo 'lsscsi not available'
+fi

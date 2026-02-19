@@ -1,0 +1,17 @@
+# Build artifacts
+_build/
+*.iso
+
+# PERCCLI downloads (requires Dell license - can't redistribute)
+downloads/*.tar.gz
+downloads/*.rpm
+downloads/*.deb
+downloads/PERCCLI_*/
+
+# Claude Code credentials (sensitive)
+*.credentials.json
+.claude.json
+
+# OS files
+.DS_Store
+Thumbs.db

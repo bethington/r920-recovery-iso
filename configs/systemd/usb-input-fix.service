@@ -1,0 +1,12 @@
+[Unit]
+Description=Force load USB and input modules
+Before=getty@tty1.service
+After=systemd-udev-trigger.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c 'modprobe -v usbcore; modprobe -v xhci-hcd; modprobe -v ehci-hcd; modprobe -v ehci-pci; modprobe -v uhci-hcd; modprobe -v ohci-hcd; modprobe -v hid; modprobe -v usbhid; modprobe -v hid-generic; modprobe -v evdev; udevadm trigger --action=add --subsystem-match=usb; udevadm trigger --action=add --subsystem-match=input; udevadm settle --timeout=10'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
