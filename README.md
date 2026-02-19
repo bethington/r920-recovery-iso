@@ -1,6 +1,23 @@
 # Dell PowerEdge R920 Recovery ISO
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Debian](https://img.shields.io/badge/Debian-Bookworm-red.svg)](https://www.debian.org/)
+[![Dell](https://img.shields.io/badge/Dell-PowerEdge-blue.svg)](https://www.dell.com/poweredge)
+
+> **When your Dell server won't boot and you can't see the RAID status.**
+
 A bootable Debian Bookworm live ISO tailored for Dell PowerEdge R920 servers with PERC H730P RAID controllers. Includes RAID management tools, comprehensive recovery utilities, and optional Claude Code AI assistant for interactive troubleshooting.
+
+## What You Get
+
+![R920 Recovery System Boot Screen](docs/images/boot-screen.png)
+
+Boot the ISO and you're immediately at a root shell with quick-reference commands for:
+- **RAID**: PERCCLI commands for H730P management
+- **Claude**: AI assistant for guided troubleshooting  
+- **Disks**: SMART and mdadm diagnostics
+- **LVM/ZFS**: Storage recovery commands
+- **Network**: SSH auto-started, password is `recovery`
 
 ## Why This Exists
 
@@ -240,6 +257,15 @@ sudo ./build.sh
 - Root password is `recovery` - change it or disable SSH if leaving the system accessible
 - Claude Code credentials (if included) contain OAuth tokens - do not publish the ISO publicly with credentials embedded
 - The `--no-claude` flag builds without any credentials
+
+## Related Projects
+
+- [dell-r920-nvidia-gpu-guide](https://github.com/bethington/dell-r920-nvidia-gpu-guide) — Guide for installing modern NVIDIA GPUs (RTX 30/40) on Dell R920 servers
+- [ghidra-mcp](https://github.com/bethington/ghidra-mcp) — Production-grade Ghidra MCP Server for AI-powered reverse engineering
+
+## Contributing
+
+Issues and PRs welcome! If you've tested this on other Dell servers, please report compatibility.
 
 ## License
 
